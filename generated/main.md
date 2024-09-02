@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-key-vault?ref=1.0.0"
+  source = "git@github.com:miljodir/terraform-azurerm-key-vault?ref=1.1.1"
 
   # also any inputs for the module (see below)
 }
@@ -26,14 +26,14 @@ module "main" {
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.5 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 3.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | >= 3.0, < 5.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | ~> 3.0 |
-| <a name="provider_azurerm.p-dns"></a> [azurerm.p-dns](#provider\_azurerm.p-dns) | ~> 3.0 |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | >= 3.0, < 5.0 |
+| <a name="provider_azurerm.p-dns"></a> [azurerm.p-dns](#provider\_azurerm.p-dns) | >= 3.0, < 5.0 |
 
 ## Modules
 
@@ -53,7 +53,6 @@ No modules.
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | <a name="input_rg_name"></a> [rg\_name](#input\_rg\_name) | Resource Group name where resources will be deployed | `string` | n/a | yes |
-| <a name="input_subnet_id"></a> [subnet\_id](#input\_subnet\_id) | The ID of the subnet where the Private Endpoint will be deployed | `string` | n/a | yes |
 | <a name="input_unique"></a> [unique](#input\_unique) | A unique string that will be used in the names of the resources. Must be 6 characters long | `string` | n/a | yes |
 | <a name="input_dns_rg_name"></a> [dns\_rg\_name](#input\_dns\_rg\_name) | Resource Group name where DNS Zone will be deployed | `string` | `"p-dns-pri"` | no |
 | <a name="input_enable_private_endpoint"></a> [enable\_private\_endpoint](#input\_enable\_private\_endpoint) | Enable or disable private endpoint for the key vault. Defaults to true. | `bool` | `true` | no |
@@ -68,6 +67,7 @@ No modules.
 | <a name="input_purge_protection_enabled"></a> [purge\_protection\_enabled](#input\_purge\_protection\_enabled) | Is Purge Protection enabled for this Key Vault? | `bool` | `false` | no |
 | <a name="input_sku_name"></a> [sku\_name](#input\_sku\_name) | The Name of the SKU used for this Key Vault. Possible values are standard and premium | `string` | `"standard"` | no |
 | <a name="input_soft_delete_retention_days"></a> [soft\_delete\_retention\_days](#input\_soft\_delete\_retention\_days) | The number of days that items should be retained for once soft-deleted. This value can be between 7 and 90 days. | `number` | `90` | no |
+| <a name="input_subnet_id"></a> [subnet\_id](#input\_subnet\_id) | The ID of the subnet where the Private Endpoint will be deployed | `string` | `null` | no |
 
 ## Outputs
 
@@ -81,10 +81,16 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.1.1 (2024-09-02)
+* PR [#3](https://github.com/miljodir/terraform-azurerm-key-vault/pull/3) - Multi-repo update: Ensure terraform uses azurerm 4.0 provider
+
+```
+Preparation for 4.0 upgrade
+```
+
 ## 1.0.0 (2023-11-30)
 * PR [#1](https://github.com/miljodir/terraform-azurerm-key-vault/pull/1) - Add files for v1
 
 ```
 Creates v1 tag for existing key vault module
 ```
-
