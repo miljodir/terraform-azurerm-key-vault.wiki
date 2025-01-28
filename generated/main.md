@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-key-vault?ref=1.1.3"
+  source = "git@github.com:miljodir/terraform-azurerm-key-vault?ref=1.2.0"
 
   # also any inputs for the module (see below)
 }
@@ -37,7 +37,9 @@ module "main" {
 
 ## Modules
 
-No modules.
+| Name | Source | Version |
+|------|--------|---------|
+| <a name="module_network_vars"></a> [network\_vars](#module\_network\_vars) | git@github.com:miljodir/cp-shared.git//modules/public_nw_ips | public_nw_ips/v1 |
 
 ## Resources
 
@@ -62,7 +64,7 @@ No modules.
 | <a name="input_enabled_for_template_deployment"></a> [enabled\_for\_template\_deployment](#input\_enabled\_for\_template\_deployment) | Boolean flag to specify whether Azure Resource Manager is permitted to retrieve secrets from the key vault. | `bool` | `false` | no |
 | <a name="input_key_vault_name"></a> [key\_vault\_name](#input\_key\_vault\_name) | Override the name of the Key Vault | `string` | `null` | no |
 | <a name="input_location"></a> [location](#input\_location) | location where resources will be deployed | `string` | `"norwayeast"` | no |
-| <a name="input_network_acls"></a> [network\_acls](#input\_network\_acls) | Network rules restricing access to the storage account. | <pre>object({<br>    default_action = optional(string)<br>    bypass         = optional(string),<br>    ip_rules       = optional(list(string)),<br>    subnet_ids     = optional(list(string))<br>  })</pre> | <pre>{<br>  "bypass": "None",<br>  "default_action": "Deny"<br>}</pre> | no |
+| <a name="input_network_acls"></a> [network\_acls](#input\_network\_acls) | Network rules restricing access to the storage account. | <pre>object({<br>    default_action = optional(string, "Deny"),<br>    bypass         = optional(string, "None"),<br>    ip_rules       = optional(list(string), []),<br>    subnet_ids     = optional(list(string))<br>  })</pre> | <pre>{<br>  "bypass": "None",<br>  "default_action": "Deny",<br>  "ip_rules": []<br>}</pre> | no |
 | <a name="input_public_network_access_enabled"></a> [public\_network\_access\_enabled](#input\_public\_network\_access\_enabled) | Whether public network access is allowed for this Key Vault. | `bool` | `true` | no |
 | <a name="input_purge_protection_enabled"></a> [purge\_protection\_enabled](#input\_purge\_protection\_enabled) | Is Purge Protection enabled for this Key Vault? | `bool` | `false` | no |
 | <a name="input_sku_name"></a> [sku\_name](#input\_sku\_name) | The Name of the SKU used for this Key Vault. Possible values are standard and premium | `string` | `"standard"` | no |
@@ -81,6 +83,14 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.2.0 (2025-01-28)
+* PR [#5](https://github.com/miljodir/terraform-azurerm-key-vault/pull/5) - Rework logic for acls
+
+```
+This will require whoever is running terraform init to also have access to the repository containing the IPs which are to be whitelisted.
+The idea is that SQL Servers prefixed "d-" get some automatic firewall openings from certain public IPs.
+```
+
 ## 1.1.3 (2025-01-28)
 * PR [#6](https://github.com/miljodir/terraform-azurerm-key-vault/pull/6) - ignore changes to ttl & tags on dns records
 
