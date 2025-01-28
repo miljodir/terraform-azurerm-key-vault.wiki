@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-key-vault?ref=1.1.2"
+  source = "git@github.com:miljodir/terraform-azurerm-key-vault?ref=1.1.3"
 
   # also any inputs for the module (see below)
 }
@@ -81,6 +81,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.1.3 (2025-01-28)
+* PR [#6](https://github.com/miljodir/terraform-azurerm-key-vault/pull/6) - ignore changes to ttl & tags on dns records
+
+```
+ignore changes to ttl & tags on dns records
+```
+
 ## 1.1.2 (2025-01-15)
 * PR [#4](https://github.com/miljodir/terraform-azurerm-key-vault/pull/4) - ignore changes to private_dns_zone_group
 
