@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-key-vault?ref=1.2.0"
+  source = "git@github.com:miljodir/terraform-azurerm-key-vault?ref=1.3.0"
 
   # also any inputs for the module (see below)
 }
@@ -33,7 +33,6 @@ module "main" {
 | Name | Version |
 |------|---------|
 | <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | >= 3.0, < 5.0 |
-| <a name="provider_azurerm.p-dns"></a> [azurerm.p-dns](#provider\_azurerm.p-dns) | >= 3.0, < 5.0 |
 
 ## Modules
 
@@ -46,7 +45,6 @@ module "main" {
 | Name | Type |
 |------|------|
 | [azurerm_key_vault.kv](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/key_vault) | resource |
-| [azurerm_private_dns_a_record.kv_dns](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/private_dns_a_record) | resource |
 | [azurerm_private_endpoint.kv_pe](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/private_endpoint) | resource |
 | [azurerm_client_config.current](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/client_config) | data source |
 
@@ -83,6 +81,13 @@ module "main" {
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.3.0 (2025-02-04)
+* PR [#7](https://github.com/miljodir/terraform-azurerm-key-vault/pull/7) - removes dns record from module
+
+```
+removes dns record from module and the configuration_aliases
+```
+
 ## 1.2.0 (2025-01-28)
 * PR [#5](https://github.com/miljodir/terraform-azurerm-key-vault/pull/5) - Rework logic for acls
 
