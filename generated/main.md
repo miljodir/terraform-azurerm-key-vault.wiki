@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-key-vault?ref=1.3.0"
+  source = "git@github.com:miljodir/terraform-azurerm-key-vault?ref=1.3.1"
 
   # also any inputs for the module (see below)
 }
@@ -81,6 +81,13 @@ module "main" {
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.3.1 (2025-09-04)
+* PR [#8](https://github.com/miljodir/terraform-azurerm-key-vault/pull/8) - Update deprecated attribute
+
+```
+Remove usage of deprecated attribute
+```
+
 ## 1.3.0 (2025-02-04)
 * PR [#7](https://github.com/miljodir/terraform-azurerm-key-vault/pull/7) - removes dns record from module
 
